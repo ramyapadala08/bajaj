@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 
 const operations = [
     { value: 'fibonacci', label: 'Fibonacci' },
@@ -10,18 +11,25 @@ const operations = [
 
 const OperationSelector = ({ selected, onSelect }) => {
     return (
-        <div className="mb-4">
-            <label className="block text-gray-700 text-sm font-bold mb-2">Select Operation</label>
-            <select 
-                value={selected} 
-                onChange={(e) => onSelect(e.target.value)}
-                className="shadow border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
-            >
-                <option value="" disabled>Choose an operation...</option>
+        <div className="mb-8">
+            <label className="block text-gray-300 text-sm font-semibold mb-3 tracking-wide uppercase">Select Operation</label>
+            <div className="flex flex-wrap gap-3">
                 {operations.map(op => (
-                    <option key={op.value} value={op.value}>{op.label}</option>
+                    <button
+                        key={op.value}
+                        onClick={() => onSelect(op.value)}
+                        className={`
+                            px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border
+                            ${selected === op.value
+                                ? 'bg-primary border-primary text-white shadow-[0_0_15px_rgba(139,92,246,0.5)] scale-105'
+                                : 'bg-white/5 border-white/10 text-gray-400 hover:bg-white/10 hover:border-white/30 hover:text-white'
+                            }
+                        `}
+                    >
+                        {op.label}
+                    </button>
                 ))}
-            </select>
+            </div>
         </div>
     );
 };

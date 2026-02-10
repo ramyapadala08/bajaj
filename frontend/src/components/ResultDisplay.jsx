@@ -1,40 +1,87 @@
 import React from 'react';
+import { motion } from 'framer-motion';
+import { CheckCircle, XCircle, Mail, FileText } from 'lucide-react';
 
 const ResultDisplay = ({ result, error }) => {
     if (error) {
         return (
-            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative" role="alert">
-                <strong className="font-bold">Error: </strong>
-                <span className="block sm:inline">{error}</span>
-            </div>
+            <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-red-500/10 border border-red-500/20 text-red-200 px-6 py-4 rounded-xl flex items-center gap-3"
+                role="alert"
+            >
+                <XCircle className="w-6 h-6 text-red-400" />
+                <div>
+                    <strong className="font-bold block">Error Encountered</strong>
+                    <span className="block text-sm opacity-80">{error}</span>
+                </div>
+            </motion.div>
         );
     }
 
     if (!result) return null;
 
+    const container = {
+        hidden: { opacity: 0 },
+        show: {
+            opacity: 1,
+            transition: {
+                staggerChildren: 0.1
+            }
+        }
+    };
+
+    const item = {
+        hidden: { opacity: 0, y: 20 },
+        show: { opacity: 1, y: 0 }
+    };
+
     return (
-        <div className="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
-            <h3 className="text-xl font-bold mb-4 text-gray-800">Result</h3>
-            
-            <div className="mb-4">
-                <span className="font-bold text-gray-700">Status: </span>
-                <span className={result.is_success ? "text-green-600 font-bold" : "text-red-600"}>
-                    {result.is_success ? "Success" : "Failed"}
-                </span>
-            </div>
+        <motion.div
+            variants={container}
+            initial="hidden"
+            animate="show"
+            className="space-y-6"
+        >
+            <motion.div variants={item} className="glass-card p-6 relative overflow-hidden group">
+                <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <CheckCircle className="w-24 h-24" />
+                </div>
+                <h3 className="text-xl font-bold mb-4 text-white flex items-center gap-2">
+                    <CheckCircle className={`w-6 h-6 ${result.is_success ? "text-green-400" : "text-red-400"}`} />
+                    Computation Result
+                </h3>
 
-            <div className="mb-4">
-                <span className="font-bold text-gray-700">Official Email: </span>
-                <span className="text-gray-600">{result.official_email}</span>
-            </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+                    <div>
+                        <span className="text-gray-400 text-sm uppercase tracking-wider font-semibold">Status</span>
+                        <div className={`text-lg font-medium mt-1 ${result.is_success ? "text-green-400" : "text-red-400"}`}>
+                            {result.is_success ? "Success" : "Failed"}
+                        </div>
+                    </div>
 
-            <div className="bg-gray-100 p-4 rounded">
-                <span className="font-bold text-gray-700 block mb-2">Data: </span>
-                <pre className="whitespace-pre-wrap text-sm text-gray-800">
-                    {JSON.stringify(result.data, null, 2)}
-                </pre>
-            </div>
-        </div>
+                    <div>
+                        <span className="text-gray-400 text-sm uppercase tracking-wider font-semibold flex items-center gap-2">
+                            <Mail className="w-4 h-4" /> Official Email
+                        </span>
+                        <div className="text-white/90 text-lg font-medium mt-1">{result.official_email}</div>
+                    </div>
+                </div>
+            </motion.div>
+
+            <motion.div variants={item} className="glass-card p-6">
+                <h4 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+                    <FileText className="w-5 h-5 text-secondary" />
+                    Response Data
+                </h4>
+                <div className="bg-black/30 rounded-lg p-4 font-mono text-sm text-gray-300 overflow-x-auto border border-white/5">
+                    <pre className="whitespace-pre-wrap">
+                        {JSON.stringify(result.data, null, 2)}
+                    </pre>
+                </div>
+            </motion.div>
+        </motion.div>
     );
 };
 

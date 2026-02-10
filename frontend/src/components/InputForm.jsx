@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Send, Loader2 } from 'lucide-react';
 
 const InputForm = ({ operation, onSubmit, isLoading }) => {
     const [inputValue, setInputValue] = useState('');
@@ -9,9 +10,9 @@ const InputForm = ({ operation, onSubmit, isLoading }) => {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        
+
         let processedData;
-        
+
         // Basic processing based on type
         if (operation === 'fibonacci') {
             const num = parseInt(inputValue);
@@ -35,10 +36,10 @@ const InputForm = ({ operation, onSubmit, isLoading }) => {
     };
 
     const getPlaceholder = () => {
-        switch(operation) {
+        switch (operation) {
             case 'fibonacci': return "Enter a number (e.g., 7)";
-            case 'prime': 
-            case 'lcm': 
+            case 'prime':
+            case 'lcm':
             case 'hcf': return "Enter numbers separated by comma (e.g., 10, 15, 20)";
             case 'AI': return "Ask a question...";
             default: return "Select an operation first";
@@ -46,25 +47,39 @@ const InputForm = ({ operation, onSubmit, isLoading }) => {
     };
 
     return (
-        <form onSubmit={handleSubmit} className="mb-4">
-             <label className="block text-gray-700 text-sm font-bold mb-2">Input</label>
-            <div className="flex gap-2">
+        <form onSubmit={handleSubmit} className="mb-8 relative">
+            <label className="block text-gray-300 text-sm font-semibold mb-3 tracking-wide uppercase">Input</label>
+            <div className="relative group">
                 <input
                     type={operation === 'fibonacci' ? 'number' : 'text'}
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
                     placeholder={getPlaceholder()}
                     disabled={!operation || isLoading}
-                    className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                    className={`
+                        w-full bg-white/5 border border-white/10 rounded-xl py-4 px-6 text-white 
+                        placeholder-gray-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50
+                        transition-all duration-300 glass-input
+                        ${(!operation) ? 'opacity-50 cursor-not-allowed' : ''}
+                    `}
                 />
-                <button 
-                    type="submit" 
+                <button
+                    type="submit"
                     disabled={!operation || isLoading}
-                    className={`bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline ${(!operation || isLoading) ? 'opacity-50 cursor-not-allowed' : ''}`}
+                    className={`
+                        absolute right-2 top-2 bottom-2 aspect-square flex items-center justify-center rounded-lg
+                        bg-gradient-to-br from-primary to-secondary text-white shadow-lg
+                        hover:shadow-primary/50 transition-all duration-300
+                        disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none
+                    `}
                 >
-                    {isLoading ? 'Processing...' : 'Submit'}
+                    {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
                 </button>
             </div>
+
+            {!operation && (
+                <p className="mt-2 text-sm text-gray-500">Please select an operation above to start.</p>
+            )}
         </form>
     );
 };
